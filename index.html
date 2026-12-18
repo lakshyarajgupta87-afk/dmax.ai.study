@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- SEO Meta Tags (Google Search ke liye) -->
+  <title>Dmax AI Study — Fast & Smart AI Chatbot by Mr_warrior_707</title>
+  <meta name="description" content="Dmax AI Study by Mr_warrior_707 — ek super-fast, dark-theme AI study chatbot jo slow network par bhi turant khulta hai aur poore jawab deta hai.">
+  <meta name="keywords" content="Dmax AI, Dmax AI Study, Mr_warrior_707, Dragon Max, Study AI, AI Chatbot, Gemini 3.5 Flash Lite">
+  <meta name="author" content="Mr_warrior_707">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Dmax AI Study — Smart AI Chatbot">
+  <meta property="og:description" content="Slow network mein turant khulne wala aur poora jawab dene wala dark-theme study AI.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070709">
+
+  <style>
+    :root {
+      --bg: #070709;
+      --sidebar: #0d0d12;
+      --surface: #15151e;
+      --surface-2: #1c1c28;
+      --border: #262636;
+      --text: #f4f4f8;
+      --muted: #9494a8;
+      --purple: #7c3aed;
+      --purple-2: #5b21b6;
+      --accent: #a855f7;
+      --blue-card: #0f1c3a;
+      --blue-border: #1e3a8a;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2c2c3d; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f56; }
+
+    /* ================= AUTH GATE ================= */
+    #authScreen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top right, #2e1065 0%, var(--bg) 48%, #0c1a38 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(13, 13, 18, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #9333ea, #2563eb);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .auth-brand h1 { font-size: 21px; font-weight: 800; letter-spacing: 0.3px; }
+    .auth-brand p { font-size: 12px; color: var(--muted); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--purple), #4f46e5);
+      color: #fff;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; color: #c4c4d4; font-weight: 600; }
+    .field input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus { border-color: var(--accent); }
+
+    .auth-error {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 12px;
+      padding: 9px 11px;
+      border-radius: 9px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, #9333ea, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .auth-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ================= MAIN APP ================= */
+    #app {
+      display: none;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #app.visible { display: flex; }
+
+    /* Sidebar */
+    aside {
+      width: 270px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .side-top {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .side-brand { display: flex; align-items: center; gap: 10px; }
+    .side-brand .logo-box { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
+    .side-brand h2 { font-size: 16px; font-weight: 800; }
+    .side-brand span { font-size: 11px; color: var(--muted); }
+
+    .new-chat-btn {
+      margin: 12px 14px 8px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, var(--purple), #4f46e5);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .new-chat-btn:hover { opacity: 0.92; }
+
+    .section-label {
+      padding: 8px 16px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    #historyList {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hist-item {
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      color: #d4d4e0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border: 1px solid transparent;
+    }
+    .hist-item:hover { background: var(--surface); }
+    .hist-item.active {
+      background: #1a1530;
+      border-color: #4c1d95;
+      color: #fff;
+    }
+    .hist-title {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hist-actions { display: flex; gap: 2px; flex-shrink: 0; }
+    .mini-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 3px 5px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .mini-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .mini-btn.del:hover { color: var(--red); }
+
+    .side-footer {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .user-meta { min-width: 0; }
+    .user-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-class { font-size: 11px; color: var(--muted); }
+
+    .side-btn {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .side-btn:hover { border-color: var(--accent); }
+    .side-btn.logout:hover { border-color: var(--red); color: #fca5a5; }
+
+    /* Main Workspace */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--bg);
+    }
+
+    header {
+      height: 58px;
+      padding: 0 14px;
+      background: var(--sidebar);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      cursor: pointer;
+      font-size: 18px;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chat-heading {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: #e4e4f0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+    .status-dot.live { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* Chat Container */
+    #chatFeed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .welcome {
+      margin: auto;
+      max-width: 580px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .welcome h2 {
+      font-size: 26px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #c084fc, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .welcome p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #e4e4f2;
+      padding: 9px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip:hover { border-color: var(--accent); background: #1e1835; color: #fff; }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 84%;
+      width: fit-content;
+    }
+    .msg-row.user { align-self: flex-end; align-items: flex-end; }
+    .msg-row.ai { align-self: flex-start; align-items: flex-start; }
+
+    .msg-meta {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.62;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .msg-row.user .bubble {
+      background: linear-gradient(135deg, var(--purple), var(--purple-2));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-row.ai .bubble {
+      background: var(--blue-card);
+      border: 1px solid var(--blue-border);
+      color: #e2f0ff;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble img {
+      max-width: 240px;
+      max-height: 200px;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { color: #fff; border-color: var(--accent); }
+
+    /* Composer */
+    .composer {
+      padding: 10px 14px 12px;
+      background: var(--sidebar);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .img-preview-bar {
+      display: none;
+      max-width: 860px;
+      margin: 0 auto 8px;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .img-preview-bar.show { display: flex; }
+    .img-preview-bar img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
+    .img-preview-bar span { flex: 1; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .input-box {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .input-box:focus-within { border-color: var(--accent); }
+
+    #promptInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      line-height: 1.45;
+      padding: 8px 6px;
+      outline: none;
+      resize: none;
+      max-height: 140px;
+      min-height: 38px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: var(--surface-2);
+      color: #e4e4f0;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: #29293a; color: #fff; }
+    .icon-btn.recording { background: var(--red); color: #fff; }
+
+    .send-btn {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #9333ea, #2563eb);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .footer-hint {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Settings Modal */
+    #settingsModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #settingsModal.show { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-card h3 { font-size: 18px; font-weight: 800; }
+    .modal-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .modal-card select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn-sec {
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sec.danger { color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 30;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        transform: translateX(-100%);
+      }
+      aside.open { transform: translateX(0); }
+      #overlay.show { display: block; }
+      .menu-btn { display: flex; }
+      .msg-row { max-width: 92%; }
+      .welcome h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= AUTH SCREEN ================= -->
+  <section id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="logo-box">D</div>
+        <div>
+          <h1>Dmax AI Study</h1>
+          <p>by Mr_warrior_707 • Instant Dark UI</p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+        <button type="button" class="tab-btn" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div class="auth-error" id="authError"></div>
+
+      <form id="authForm" onsubmit="handleAuth(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="field">
+          <label for="authName">Naam (Full Name)</label>
+          <input type="text" id="authName" placeholder="Apna naam likho" required>
+        </div>
+
+        <div class="field" id="classField" style="display:none;">
+          <label for="authClass">Class</label>
+          <input type="text" id="authClass" placeholder="e.g. Class 7">
+        </div>
+
+        <div class="field">
+          <label for="authPass">Custom Password</label>
+          <input type="password" id="authPass" placeholder="Apna password banao ya daalo" required>
+        </div>
+
+        <button type="submit" class="btn-primary" id="authSubmitBtn">Login Karein</button>
+      </form>
+
+      <div class="auth-note">No Google Sign-In • No Email • Data locally safe rehta hai</div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP ================= -->
+  <div id="app">
+    <div id="overlay" onclick="toggleSidebar(false)"></div>
+
+    <aside id="sidebar">
+      <div class="side-top">
+        <div class="side-brand">
+          <div class="logo-box">D</div>
+          <div>
+            <h2>Dmax AI</h2>
+            <span>Study Edition</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="new-chat-btn" onclick="createNewChat()">+ New Chat</button>
+
+      <div class="section-label">Chat History</div>
+      <div id="historyList"></div>
+
+      <div class="side-footer">
+        <div class="user-card">
+          <div class="user-meta">
+            <div class="user-name" id="displayUserName">Student</div>
+            <div class="user-class" id="displayUserClass">Class</div>
+          </div>
+        </div>
+        <button type="button" class="side-btn" onclick="openSettings()">API Key Setup</button>
+        <button type="button" class="side-btn logout" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div class="header-left">
+          <button type="button" class="menu-btn" onclick="toggleSidebar(true)" aria-label="Menu">☰</button>
+          <div class="chat-heading" id="headerChatTitle">New Chat</div>
+        </div>
+        <div class="status-pill" onclick="openSettings()" title="API Settings kholein">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Preview Mode</span>
+        </div>
+      </header>
+
+      <div id="chatFeed"></div>
+
+      <div class="composer">
+        <div class="img-preview-bar" id="imgPreviewBar">
+          <img id="imgPreviewEl" alt="Preview">
+          <span id="imgPreviewName">image.png</span>
+          <button type="button" class="mini-btn del" onclick="clearImage()">✕</button>
+        </div>
+
+        <form class="input-box" onsubmit="sendMessage(event)">
+          <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleImageSelect(event)">
+          <button type="button" class="icon-btn" title="Photo Attach karein" onclick="document.getElementById('imageInput').click()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="micBtn" title="Bolkar Likhein" onclick="toggleVoice()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </button>
+          <textarea id="promptInput" rows="1" placeholder="Apna sawal yahan likhein..." onkeydown="handleKeyDown(event)" oninput="autoResize(this)"></textarea>
+          <button type="submit" class="send-btn" id="sendBtn">Send</button>
+        </form>
+        <div class="footer-hint">Instant Load • Complete Answers • Default: gemini-3.5-flash-lite</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= SETTINGS MODAL ================= -->
+  <div id="settingsModal">
+    <div class="modal-card">
+      <h3>Gemini API Key Setup</h3>
+      <p class="modal-sub">Apni API Key sirf aapke browser mein save rehti hai. Bina key ke Preview Mode chalega.</p>
+
+      <div class="field">
+        <label for="apiKeyInput">Gemini API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="AIza...">
+      </div>
+
+      <div class="field">
+        <label for="modelSelect">Model Chunein</label>
+        <select id="modelSelect" onchange="toggleCustomModel()">
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Recommended)</option>
+          <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+          <option value="custom">Custom Model ID...</option>
+        </select>
+      </div>
+
+      <div class="field" id="customModelField" style="display:none;">
+        <label for="customModelInput">Custom Model Name</label>
+        <input type="text" id="customModelInput" placeholder="e.g. gemini-3.5-flash-lite">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-sec danger" onclick="clearApiKey()">Clear Key</button>
+        <button type="button" class="btn-sec" onclick="closeSettings()">Cancel</button>
+        <button type="button" class="btn-primary" style="width:auto; padding:9px 16px;" onclick="saveSettings()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============== STATE & STORAGE ============== */
+    const STORAGE_USERS = 'dmax_users_v1';
+    const STORAGE_SESSION = 'dmax_session_v1';
+    const STORAGE_KEY = 'dmax_api_key_v1';
+    const STORAGE_MODEL = 'dmax_model_v1';
+
+    let authMode = 'login';
+    let currentUser = null;
+    let chats = [];
+    let currentChatId = null;
+    let pendingImage = null; // { mimeType, data, dataUrl, name }
+    let recognition = null;
+
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_USERS) || '[]'); }
+      catch { return []; }
+    }
+    function setUsers(users) { localStorage.setItem(STORAGE_USERS, JSON.stringify(users)); }
+
+    function getChatStorageKey() {
+      return 'dmax_chats_' + (currentUser ? currentUser.name.toLowerCase().replace(/\s+/g, '_') : 'guest');
+    }
+    function loadUserChats() {
+      try { chats = JSON.parse(localStorage.getItem(getChatStorageKey()) || '[]'); }
+      catch { chats = []; }
+    }
+    function saveUserChats() {
+      localStorage.setItem(getChatStorageKey(), JSON.stringify(chats));
+      renderHistory();
+    }
+
+    function getApiKey() { return localStorage.getItem(STORAGE_KEY) || ''; }
+    function getModel() {
+      let m = localStorage.getItem(STORAGE_MODEL) || 'gemini-3.5-flash-lite';
+      if (m.startsWith('models/')) m = m.replace(/^models\//, '');
+      if (m.includes('2.5')) m = 'gemini-3.5-flash-lite';
+      return m;
+    }
+
+    /* ============== AUTH LOGIC ============== */
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('classField').style.display = mode === 'signup' ? 'flex' : 'none';
+      document.getElementById('authClass').required = mode === 'signup';
+      document.getElementById('authSubmitBtn').textContent = mode === 'signup' ? 'Account Banayein' : 'Login Karein';
+      hideAuthError();
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById('authError');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+    function hideAuthError() {
+      document.getElementById('authError').style.display = 'none';
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      hideAuthError();
+
+      const name = document.getElementById('authName').value.trim();
+      const userClass = document.getElementById('authClass').value.trim();
+      const pass = document.getElementById('authPass').value;
+
+      if (!name || !pass) {
+        showAuthError('Naam aur Password dono zaroori hain.');
+        return;
+      }
+
+      const users = getUsers();
+      const existing = users.find(u => u.name.toLowerCase() === name.toLowerCase());
+
+      if (authMode === 'signup') {
+        if (!userClass) {
+          showAuthError('Apni Class zaroor likho.');
+          return;
+        }
+        if (existing) {
+          showAuthError('Is naam se account pehle se bana hai. Login tab use karo.');
+          return;
+        }
+        const newUser = { name, userClass, pass };
+        users.push(newUser);
+        setUsers(users);
+        loginSuccess(newUser);
+      } else {
+        if (!existing) {
+          showAuthError('Account nahi mila. Pehle Sign Up tab se account banao.');
+          return;
+        }
+        if (existing.pass !== pass) {
+          showAuthError('Password galat hai. Dobara try karo.');
+          return;
+        }
+        loginSuccess(existing);
+      }
+    }
+
+    function loginSuccess(user) {
+      currentUser = user;
+      localStorage.setItem(STORAGE_SESSION, JSON.stringify({ name: user.name, userClass: user.userClass }));
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('app').classList.add('visible');
+      document.getElementById('displayUserName').textContent = user.name;
+      document.getElementById('displayUserClass').textContent = user.userClass;
+      loadUserChats();
+      updateStatusBadge();
+      if (chats.length > 0) {
+        currentChatId = chats[0].id;
+        renderHistory();
+        renderChat();
+      } else {
+        createNewChat();
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem(STORAGE_SESSION);
+      currentUser = null;
+      chats = [];
+      currentChatId = null;
+      document.getElementById('app').classList.remove('visible');
+      document.getElementById('authScreen').style.display = 'flex';
+      document.getElementById('authPass').value = '';
+      toggleSidebar(false);
+    }
+
+    /* ============== CHAT & UI LOGIC ============== */
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('overlay').classList.toggle('show', open);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function updateStatusBadge() {
+      const key = getApiKey();
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('statusText');
+      if (key) {
+        dot.classList.add('live');
+        txt.textContent = 'Live: ' + getModel();
+      } else {
+        dot.classList.remove('live');
+        txt.textContent = 'Preview Mode';
+      }
+    }
+
+    function createNewChat() {
+      const id = Date.now().toString();
+      chats.unshift({ id, title: 'New Chat', messages: [] });
+      currentChatId = id;
+      saveUserChats();
+      renderChat();
+      toggleSidebar(false);
+    }
+
+    function selectChat(id) {
+      currentChatId = id;
+      renderHistory();
+      renderChat();
+      toggleSidebar(false);
+    }
+
+    function renameChat(e, id) {
+      e.stopPropagation();
+      const chat = chats.find(c => c.id === id);
+      if (!chat) return;
+      const newTitle = prompt('Chat ka naya naam likho:', chat.title);
+      if (newTitle && newTitle.trim()) {
+        chat.title = newTitle.trim().slice(0, 40);
+        saveUserChats();
+        if (currentChatId === id) {
+          document.getElementById('headerChatTitle').textContent = chat.title;
+        }
+      }
+    }
+
+    function deleteChat(e, id) {
+      e.stopPropagation();
+      chats = chats.filter(c => c.id !== id);
+      if (currentChatId === id) {
+        currentChatId = chats.length ? chats[0].id : null;
+      }
+      saveUserChats();
+      if (!currentChatId) createNewChat();
+      else renderChat();
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      list.innerHTML = '';
+      chats.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'hist-item' + (c.id === currentChatId ? ' active' : '');
+        div.onclick = () => selectChat(c.id);
+        div.innerHTML = `
+          <span class="hist-title">${escapeHtml(c.title)}</span>
+          <div class="hist-actions">
+            <button type="button" class="mini-btn" title="Rename" onclick="renameChat(event, '${c.id}')">✎</button>
+            <button type="button" class="mini-btn del" title="Delete" onclick="deleteChat(event, '${c.id}')">✕</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function renderChat() {
+      const feed = document.getElementById('chatFeed');
+      const active = chats.find(c => c.id === currentChatId);
+      document.getElementById('headerChatTitle').textContent = active ? active.title : 'New Chat';
+      feed.innerHTML = '';
+
+      if (!active || active.messages.length === 0) {
+        const name = currentUser ? currentUser.name : 'Dost';
+        feed.innerHTML = `
+          <div class="welcome">
+            <h2>Namaste, ${escapeHtml(name)}!</h2>
+            <p>Dmax AI Study ready hai — instant open, dark theme, aur bina cut hue poore jawab.</p>
+            <div class="chips">
+              <button type="button" class="chip" onclick="quickAsk('Science ka ek important topic simple mein samjhao')">Science Concept</button>
+              <button type="button" class="chip" onclick="quickAsk('Arduino aur ESP8266 mein kya farq hai?')">Arduino vs ESP8266</button>
+              <button type="button" class="chip" onclick="quickAsk('Maths ka ek practice question do aur solve karo')">Maths Practice</button>
+              <button type="button" class="chip" onclick="quickAsk('Exam ke liye smart revision plan banao')">Study Plan</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      active.messages.forEach((m, idx) => {
+        const row = document.createElement('div');
+        row.className = 'msg-row ' + m.role;
+
+        const imgHtml = m.image ? `<img src="${m.image}" alt="Attached">` : '';
+        const copyBtn = m.role === 'ai'
+          ? `<button type="button" class="copy-btn" onclick="copyText(${idx})">Copy</button>`
+          : '';
+
+        row.innerHTML = `
+          <div class="msg-meta">
+            <span>${m.role === 'user' ? escapeHtml(currentUser?.name || 'Aap') : 'Dmax AI'}</span>
+            ${copyBtn}
+          </div>
+          <div class="bubble">${imgHtml}${escapeHtml(m.text)}</div>
+        `;
+        feed.appendChild(row);
+      });
+
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function copyText(idx) {
+      const active = chats.find(c => c.id === currentChatId);
+      if (!active || !active.messages[idx]) return;
+      navigator.clipboard.writeText(active.messages[idx].text).catch(() => {});
+    }
+
+    function quickAsk(text) {
+      const inp = document.getElementById('promptInput');
+      inp.value = text;
+      autoResize(inp);
+      inp.focus();
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 140) + 'px';
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(e);
+      }
+    }
+
+    /* ============== IMAGE ATTACHMENT ============== */
+    function handleImageSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const base64 = dataUrl.split(',')[1];
+        pendingImage = { mimeType: file.type, data: base64, dataUrl, name: file.name };
+        document.getElementById('imgPreviewEl').src = dataUrl;
+        document.getElementById('imgPreviewName').textContent = file.name;
+        document.getElementById('imgPreviewBar').classList.add('show');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImage() {
+      pendingImage = null;
+      document.getElementById('imageInput').value = '';
+      document.getElementById('imgPreviewBar').classList.remove('show');
+    }
+
+    /* ============== SEND MESSAGE & GEMINI API ============== */
+    async function sendMessage(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('promptInput');
+      const text = inp.value.trim();
+      if (!text && !pendingImage) return;
+
+      let active = chats.find(c => c.id === currentChatId);
+      if (!active) {
+        createNewChat();
+        active = chats.find(c => c.id === currentChatId);
+      }
+
+      const attachedImg = pendingImage;
+      inp.value = '';
+      autoResize(inp);
+      clearImage();
+
+      if (active.messages.length === 0) {
+        active.title = (text || 'Image Question').slice(0, 28);
+      }
+
+      active.messages.push({
+        role: 'user',
+        text: text || 'Is image ko explain karo.',
+        image: attachedImg ? attachedImg.dataUrl : null
+      });
+      saveUserChats();
+      renderChat();
+
+      const key = getApiKey();
+      const model = getModel();
+
+      if (!key) {
+        active.messages.push({
+          role: 'ai',
+          text: 'Abhi Preview Mode chal raha hai. Asli aur poore Gemini jawab ke liye upar "Preview Mode" ya sidebar mein "API Key Setup" par click karke apni Gemini API Key save karo.'
+        });
+        saveUserChats();
+        renderChat();
+        return;
+      }
+
+      const sendBtn = document.getElementById('sendBtn');
+      sendBtn.disabled = true;
+
+      const feed = document.getElementById('chatFeed');
+      const loadingRow = document.createElement('div');
+      loadingRow.className = 'msg-row ai';
+      loadingRow.innerHTML = `<div class="msg-meta"><span>Dmax AI</span></div><div class="bubble">Poora jawab taiyaar ho raha hai...</div>`;
+      feed.appendChild(loadingRow);
+      feed.scrollTop = feed.scrollHeight;
+
+      try {
+        const contents = active.messages.slice(-8).map((m, idx, arr) => {
+          const parts = [{ text: m.text }];
+          if (idx === arr.length - 1 && attachedImg && m.role === 'user') {
+            parts.push({ inline_data: { mime_type: attachedImg.mimeType, data: attachedImg.data } });
+          }
+          return { role: m.role === 'user' ? 'user' : 'model', parts };
+        });
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents })
+          }
+        );
+
+        const data = await res.json();
+        if (data.error) {
+          active.messages.push({
+            role: 'ai',
+            text: `Error connecting to Gemini API:\n\n${data.error.message}\n\nOpen API Key Setup to check your key and model (models/${model}).`
+          });
+        } else {
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Koi jawab nahi mila. Dobara try karo.';
+          active.messages.push({ role: 'ai', text: reply });
+        }
+      } catch (err) {
+        active.messages.push({
+          role: 'ai',
+          text: 'Network error: ' + err.message + '\nInternet check karke dobara try karo.'
+        });
+      } finally {
+        sendBtn.disabled = false;
+        saveUserChats();
+        renderChat();
+      }
+    }
+
+    /* ============== SETTINGS MODAL ============== */
+    function openSettings() {
+      document.getElementById('apiKeyInput').value = getApiKey();
+      const savedModel = getModel();
+      const sel = document.getElementById('modelSelect');
+      if (savedModel === 'gemini-3.5-flash-lite' || savedModel === 'gemini-3.5-flash') {
+        sel.value = savedModel;
+        document.getElementById('customModelField').style.display = 'none';
+      } else {
+        sel.value = 'custom';
+        document.getElementById('customModelInput').value = savedModel;
+        document.getElementById('customModelField').style.display = 'flex';
+      }
+      document.getElementById('settingsModal').classList.add('show');
+      toggleSidebar(false);
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('show');
+    }
+
+    function toggleCustomModel() {
+      const isCustom = document.getElementById('modelSelect').value === 'custom';
+      document.getElementById('customModelField').style.display = isCustom ? 'flex' : 'none';
+    }
+
+    function saveSettings() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      const selVal = document.getElementById('modelSelect').value;
+      const customVal = document.getElementById('customModelInput').value.trim();
+      const model = (selVal === 'custom' ? customVal : selVal).replace(/^models\//, '') || 'gemini-3.5-flash-lite';
+
+      if (key) localStorage.setItem(STORAGE_KEY, key);
+      else localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(STORAGE_MODEL, model);
+
+      updateStatusBadge();
+      closeSettings();
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('apiKeyInput').value = '';
+      updateStatusBadge();
+      closeSettings();
+    }
+
+    /* ============== VOICE INPUT ============== */
+    function toggleVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('Aapke browser mein voice input supported nahi hai.');
+        return;
+      }
+      const micBtn = document.getElementById('micBtn');
+      if (!recognition) {
+        recognition = new SR();
+        recognition.lang = 'hi-IN';
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          const inp = document.getElementById('promptInput');
+          inp.value += (inp.value ? ' ' : '') + transcript;
+          autoResize(inp);
+        };
+        recognition.onend = () => micBtn.classList.remove('recording');
+        recognition.onerror = () => micBtn.classList.remove('recording');
+      }
+
+      if (micBtn.classList.contains('recording')) {
+        recognition.stop();
+      } else {
+        micBtn.classList.add('recording');
+        recognition.start();
+      }
+    }
+
+    /* ============== AUTO-RESUME SESSION ============== */
+    (function init() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_SESSION) || 'null');
+        if (saved && saved.name) {
+          loginSuccess(saved);
+        }
+      } catch {
+        localStorage.removeItem(STORAGE_SESSION);
+      }
+    })();
+  </script>
+</body>
+</html>
